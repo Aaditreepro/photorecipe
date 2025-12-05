@@ -1,32 +1,37 @@
 "use client";
 
 import { useState } from "react";
-import { generatePoemFromPhoto } from "@/ai/flows/generate-poem-from-photo";
+import {
+  generateRecipeFromPhoto,
+  type GenerateRecipeFromPhotoOutput,
+} from "@/ai/flows/generate-recipe-from-photo";
 import { AppHeader } from "@/components/app/app-header";
 import { ImageUploader } from "@/components/app/image-uploader";
-import { PoemView } from "@/components/app/poem-view";
+import { RecipeView } from "@/components/app/recipe-view";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Home() {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [poem, setPoem] = useState<string | null>(null);
+  const [recipe, setRecipe] = useState<GenerateRecipeFromPhotoOutput | null>(
+    null
+  );
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
   const handleImageUpload = async (dataUrl: string) => {
     setIsLoading(true);
     setImageUrl(dataUrl);
-    setPoem(null);
+    setRecipe(null);
 
     try {
-      const result = await generatePoemFromPhoto({ photoDataUri: dataUrl });
-      setPoem(result.poem);
+      const result = await generateRecipeFromPhoto({ photoDataUri: dataUrl });
+      setRecipe(result);
     } catch (error) {
-      console.error("Error generating poem:", error);
+      console.error("Error generating recipe:", error);
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Failed to generate a poem. Please try another image.",
+        description: "Failed to generate a recipe. Please try another image.",
       });
       handleReset();
     } finally {
@@ -36,7 +41,7 @@ export default function Home() {
 
   const handleReset = () => {
     setImageUrl(null);
-    setPoem(null);
+    setRecipe(null);
     setIsLoading(false);
   };
 
@@ -45,7 +50,7 @@ export default function Home() {
       <AppHeader />
       <main className="flex-grow flex flex-col items-center justify-center p-4 sm:p-8 transition-all duration-500">
         <div className="w-full max-w-6xl mx-auto">
-          {(!imageUrl || !poem) && !isLoading ? (
+          {(!imageUrl || !recipe) && !isLoading ? (
             <div className="animate-in fade-in duration-1000">
               <ImageUploader
                 onImageReady={handleImageUpload}
@@ -54,11 +59,10 @@ export default function Home() {
             </div>
           ) : (
             <div className="animate-in fade-in duration-1000">
-              <PoemView
+              <RecipeView
                 imageUrl={imageUrl}
-                poem={poem}
-                setPoem={setPoem}
-                isLoadingPoem={isLoading}
+                recipe={recipe}
+                isLoadingRecipe={isLoading}
                 onReset={handleReset}
               />
             </div>

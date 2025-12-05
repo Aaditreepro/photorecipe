@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Photo Poet',
-  description: 'An app that generates poems from photos',
+  title: 'Recipe Snap',
+  description: 'An app that generates recipes from photos',
 };
 
 export default function RootLayout({

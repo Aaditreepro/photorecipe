@@ -64,10 +64,10 @@ export function ImageUploader({ onImageReady, isLoading }: ImageUploaderProps) {
           <div className="flex flex-col items-center justify-center h-64 text-center">
             <LoaderCircle className="w-12 h-12 animate-spin text-primary mb-4" />
             <p className="text-lg font-medium text-foreground">
-              Generating your poem...
+              Generating your recipe...
             </p>
             <p className="text-muted-foreground">
-              The muse is working its magic.
+              The chef is cooking something up.
             </p>
           </div>
         ) : (
