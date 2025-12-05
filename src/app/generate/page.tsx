@@ -9,6 +9,7 @@ import { AppHeader } from "@/components/app/app-header";
 import { ImageUploader } from "@/components/app/image-uploader";
 import { RecipeView } from "@/components/app/recipe-view";
 import { useToast } from "@/hooks/use-toast";
+import { AppFooter } from "@/components/app/app-footer";
 
 export default function GeneratePage() {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -69,6 +70,7 @@ export default function GeneratePage() {
           )}
         </div>
       </main>
+      <AppFooter />
     </div>
   );
 }

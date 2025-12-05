@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AppHeader } from "@/components/app/app-header";
 import { Button } from "@/components/ui/button";
+import { AppFooter } from "@/components/app/app-footer";
 
 export default function Home() {
   return (
@@ -61,6 +62,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <AppFooter />
     </div>
   );
 }

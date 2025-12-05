@@ -8,6 +8,8 @@ import { Button } from "../ui/button";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/generate", label: "Generate Recipe" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function NavMenu() {
